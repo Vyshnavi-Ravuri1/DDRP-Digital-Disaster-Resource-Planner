@@ -1,0 +1,88 @@
+{% load static %}
+<header class="header">
+  <div class="slider">
+    <img
+      src="{% static 'index/header/header.jpg' %}"
+      class="slide"
+      alt="Header Image 1"
+    />
+    <img
+      src="{% static 'index/header/header.jpg' %}"
+      class="slide"
+      alt="Header Image 2"
+    />
+    <img
+      src="{% static 'index/header/header.jpg' %}"
+      class="slide"
+      alt="Header Image 3"
+    />
+  </div>
+
+  <div class="header-text">
+    <h1>Welcome to DDRP</h1>
+    <p>Your contributions make a difference.</p>
+  </div>
+</header>
+<section class="summary-boxes">
+  <div class="summary-box">
+    <h2>Total Requirements</h2>
+    <p>{{ total_requirement }} Items</p>
+  </div>
+  <div class="summary-box">
+    <h2>Total Donated</h2>
+    <p>{{ total_donated }} Items</p>
+  </div>
+</section>
+
+{% if user.is_authenticated == True and user.user_type == 'ad' %}
+<h1>Requirements</h1>
+<section class="summary-boxes">  
+  <div class="summary-box">
+    <h2><a href="{% url 'view_requirements' %}">View</a></h2>
+  </div>
+  <div class="summary-box">
+    <h2><a href="{% url 'generate_requirements_admin' %}">Generate</a></a></h2>
+  </div>
+  <div class="summary-box">
+    <h2><a href="#">Send</a></h2>
+  </div>
+  <div class="summary-box">
+    <h2><a href="{% url 'log_requirements' %}">Log</a></h2>
+  </div>
+</section>
+{% endif %} 
+
+{% if user.is_authenticated == True and user.user_type == 'vc'%}
+<h1>Requirements</h1>
+<section class="summary-boxes">  
+  <div class="summary-box">
+    <h2><a href="{% url 'view_requirements' %}">View</a></h2>
+  </div>
+  <div class="summary-box">
+    <h2><a href="">Generate</a></a></h2>
+  </div>
+  <div class="summary-box">
+    <h2><a href="{% url 'track_requirements' %}">Track</a></a></h2>
+  </div>
+  <div class="summary-box">
+    <h2><a href="#">Emergency/ Disaster Update</a></a></h2>
+  </div>
+</section>
+{% endif %}
+
+
+{% if user.is_authenticated == True and user.user_type == 'us'%}
+<h1>Requirements</h1>
+<section class="summary-boxes">  
+  <div class="summary-box">
+    <h2><a href="{% url 'view_requirements' %}">View</a></h2>
+  </div>
+  <div class="summary-box">
+    <h2><a href="{% url 'track_requirements' %}">Track</a></a></h2>
+  </div>
+  <div class="summary-box">
+    <h2><a href="#">Emergency/ Disaster Update</a></a></h2>
+  </div>
+</section>
+{% endif %}
+

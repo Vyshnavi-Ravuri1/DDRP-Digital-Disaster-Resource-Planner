@@ -1,0 +1,18 @@
+{% load static %} 
+{% if user.user_type == 'vc' or user.user_type == 'us' or user.is_authenticated == False %}
+<div class="wrapper">
+  <i id="left" class="fa-solid fas fa-angle-left"></i>
+  <ul class="carousel">
+    {% for i in feedback %}
+    <li class="card">
+      <div class="img">
+        <img src="{{STATIC_URL}}{{i.image}}" alt="" draggable="false" />
+      </div>
+      <h2 style="color: green; font-weight: bold">{{i.name}}</h2>
+      <span>"{{i.message}}"</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <i id="right" class="fa-solid fas fa-angle-right"></i>
+</div>
+{% endif %}

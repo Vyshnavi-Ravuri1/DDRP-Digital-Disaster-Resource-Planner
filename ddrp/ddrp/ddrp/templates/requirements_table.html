@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Requirement Page</title>
+    <link rel="stylesheet" href="{% static 'styles(reqadm).css' %}" />
+  </head>
+  <body>
+    <main>
+      <div class="top-section">
+        <div class="left">Requirements</div>
+      </div>
+      <div class="filters">
+        <div class="left">
+          <input type="text" placeholder="Search" />
+        </div>
+        <div class="right">
+          <input type="date" />
+          <select>
+            <option value="">Select Item</option>
+            <!-- Add more options as needed -->
+          </select>
+          <select>
+            <option value="">Select Category</option>
+            <!-- Add more options as needed -->
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Location</th>
+            <th>Status</th>
+            {% if user.is_authenticated == True and user.user_type == 'us' %}
+            <th>Donate Now</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in requirement_items %}
+          <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.category}}</td>
+            <td>{{i.item}}</td>
+            <td>{{i.quantity}}</td>
+            <td>{{i.location}}</td>
+
+            {% if i.status == 'pn' %}
+            <td>Pending</td>
+            {% endif %} 
+            {% if i.status == 'ac' %}
+            <td>Accepted</td>
+            {% endif %} 
+            {% if i.status == 're' %}
+            <td>Received</td>
+            {% endif %} 
+            {% if user.is_authenticated == True and i.status == 'pn' and user.user_type == 'us' %}
+            <td>
+              <form method="post">
+                {% csrf_token %}
+                <button type="submit" name="donate_now" value={{i.id}}>
+                  Donate Now
+                </button>
+              </form>
+            </td>
+            {% endif %} 
+            
+            {% if user.is_authenticated == True and i.status == 're' or i.status == 'ac' %}
+            <td></td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
